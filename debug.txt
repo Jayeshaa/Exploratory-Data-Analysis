@@ -1,0 +1,50 @@
+
+    "nmms": "https://mnregaweb4.dord.gov.in/netnrega/attendance_status.aspx?page=S&short_name=JH&state_name=JHARKHAND&state_code=34&fin_year=2024-2025&source=national&Digest=jTiMyzWYBGKuZFgeV74Lvg",
+
+    "plantation": "https://mnregaweb4.nic.in/nregaarch/JSA_ctr_nurseries_plantation_dtl.aspx?page=s&lflag=eng&state_name=JHARKHAND&state_code=34&fin_year=2024-2025&source=national&Digest=t9++gNJxGl/u6nfcHnXIPw",
+
+    "pmksy": "https://mnregaweb4.dord.gov.in/netnrega/PMKSY_report.aspx?fin_year=2024-2025&source=national&Digest=A5biDOmxWUswueiINVvFwg",
+
+    "amrit": "https://mnregaweb4.dord.gov.in/netnrega/amrit_sarovar_rpt.aspx?page=S&short_name=JH&state_name=JHARKHAND&state_code=34&fin_year=2024-2025&source=national&Digest=jTiMyzWYBGKuZFgeV74Lvg"
+}
+
+# -------------------------------
+# PROCESS
+# -------------------------------
+dfs = []
+
+for name, url in urls.items():
+    print(f"Processing: {name}")
+
+    df = extract_table(url)
+
+    if df.empty:
+        print(f"Skipped {name}")
+        continue
+
+    df = clean_columns(df)
+    df = remove_totals(df)
+
+    df["Financial_Year"] = "2024-2025"
+    df = add_prefix(df, name)
+
+    dfs.append(df)
+
+# -------------------------------
+# MERGE
+# -------------------------------
+if dfs:
+    final_df = reduce(
+        lambda left, right: pd.merge(left, right, on=COMMON_KEYS, how="outer"),
+        dfs
+    )
+
+    final_df = final_df.groupby(COMMON_KEYS).first().reset_index()
+
+    final_df.to_csv("mgnrega_master_dataset.csv", index=False)
+
+    print("✅ Done! File saved.")
+    print("Shape:", final_df.shape)
+
+else:
+    print("❌ No data extracted")

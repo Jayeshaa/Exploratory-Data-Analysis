@@ -1,0 +1,11 @@
+0,1,2,3,4,5,6,7
+S.No.,Blocks,Total No. of Panchayats,No. of GP generating Nil PersonDays,No. of GPs where Unspent Balance <=0,No. of GPs where Unspent Balance >0 & <=1,No. of Blocks where Unspent Balance >0 & <=5,Implementing Level
+1,BERMO,19,17,0,1,0,GP
+2,CHANDANKIYARI,38,0,2,0,0,GP
+3,CHANDRAPURA,23,5,1,2,0,GP
+4,CHAS,54,9,9,3,0,GP
+5,GOMIA,36,7,3,5,0,GP
+6,JARIDIH,17,3,0,0,0,GP
+7,KASMAR,15,0,0,,,GP
+8,NAWADIH,24,1,0,,,GP
+9,PETERWAR,23,0,1,0,0,GP
